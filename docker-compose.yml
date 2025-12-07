@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    container_name: pos-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongo:27017/pos_system
+      - JWT_SECRET=dockersecret
+    depends_on:
+      - mongo
+    networks:
+      - pos-network
+
+  client:
+    build: ./client
+    container_name: pos-client
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - pos-network
+
+  mongo:
+    image: mongo:latest
+    container_name: pos-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - pos-network
+
+networks:
+  pos-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
