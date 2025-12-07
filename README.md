@@ -30,5 +30,5 @@ npm run dev
 *   **Admin Panel**: Management of Inventory (Placeholder UI).
 *   **Architecture**: Full separation of concerns (React Client <-> Express REST API).
 
-## Migration Notes
-Since the legacy system used flat text files, you can use the `data_migration_plan.md` strategy to move data. The new system expects data in MongoDB.
+## Data Migration
+The new system expects data in MongoDB and is designed to manage data in a relational environment.
